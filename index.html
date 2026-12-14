@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>María García Gutiérrez · Conferenciante y ponente de IA empresarial</title>
 <meta name="claude:search" content="Web de marca personal de una keynote speaker en inteligencia artificial empresarial y liderazgo. Presenta sus keynotes, escenarios donde ha hablado, ideas clave, biografía, artículos, y contacto. Fondo gris grafito, acentos violeta, retratos de estudio y fotos de escenario.">
@@ -34,7 +36,8 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
+img{max-width:100%;display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+video{-webkit-touch-callout:none}
 a{color:inherit}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-0.01em}
 p{margin:0}
@@ -385,7 +388,7 @@ footer a{color:var(--deep-muted)}
           <figcaption>Keynote de apertura del Summit IA de La Vanguardia y Godó Strategies, IDEAL Barcelona</figcaption>
         </figure>
         <figure>
-          <video src="img/ponencia.mp4" poster="img/ponencia-poster.jpg" controls muted playsinline preload="metadata" aria-label="Vídeo de 30 segundos de una keynote de María García Gutiérrez"></video>
+          <video src="img/ponencia.mp4" poster="img/ponencia-poster.jpg" controls controlslist="nodownload noplaybackrate" disablepictureinpicture muted playsinline preload="metadata" aria-label="Vídeo de 30 segundos de una keynote de María García Gutiérrez"></video>
         </figure>
       </div>
     </div>
@@ -523,7 +526,7 @@ footer a{color:var(--deep-muted)}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 María García Gutiérrez · Madrid</span>
+    <span>© 2026 María García Gutiérrez · Madrid. Textos, fotos y vídeo protegidos: no se permite su reproducción sin autorización.</span>
     <nav aria-label="Legal">
       <a href="#aviso-legal">Aviso legal</a>
       <a href="#privacidad">Privacidad</a>
@@ -536,6 +539,9 @@ footer a{color:var(--deep-muted)}
 {
   const openFromHash = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({block:'start'}); } };
   addEventListener('hashchange', openFromHash); openFromHash();
+  // Disuasión: sin menú contextual ni arrastre sobre fotos y vídeo
+  document.addEventListener('contextmenu', e => { if (e.target.closest('img, video, figure')) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (e.target.closest('img, video')) e.preventDefault(); });
 }
 </script>
 
